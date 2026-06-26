@@ -12,6 +12,7 @@ const messageText = document.getElementById("messageText");
 const playArea = document.getElementById("playArea");
 const edamame = document.getElementById("edamame");
 const goldText = document.getElementById("goldText");
+const bgm = document.getElementById("bgm");
 
 const resultImage = document.getElementById("resultImage");
 const finalScore = document.getElementById("finalScore");
@@ -62,6 +63,20 @@ function vibrate(ms) {
   }
 }
 
+function playBgm() {
+  if (!bgm) return;
+
+  bgm.currentTime = 0;
+  bgm.play().catch(() => {});
+}
+
+function stopBgm() {
+  if (!bgm) return;
+
+  bgm.pause();
+  bgm.currentTime = 0;
+}
+
 function resetGame() {
   score = 0;
   timeLeft = GAME_SECONDS;
@@ -100,6 +115,8 @@ function startGame() {
   playing = true;
   messageText.textContent = "とにかくタップせよ！";
 
+  playBgm();
+
   timerId = setInterval(() => {
     timeLeft -= 1;
     timeText.textContent = timeLeft;
@@ -124,6 +141,8 @@ function finishGame() {
     clearInterval(timerId);
     timerId = null;
   }
+
+  stopBgm();
 
   timeText.textContent = "0";
   messageText.textContent = "おしまい！";
@@ -306,11 +325,13 @@ async function registerScore() {
 }
 
 function backToTitle() {
+  stopBgm();
   resetGame();
   showScreen(titleScreen);
 }
 
 function goHome() {
+  stopBgm();
   window.location.href = HOME_URL;
 }
 
