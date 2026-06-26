@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>無限えだまめ</title>
+
+  <link rel="stylesheet" href="style.css" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <main id="app">
+
+    <!-- タイトル画面 -->
+    <section id="titleScreen" class="screen active">
+      <img
+        src="title.png"
+        alt="無限えだまめ"
+        class="title-img"
+        id="titleImage"
+      />
+
+      <div class="title-panel">
+        <p>10秒間で<br>えだまめをプチプチしよう！</p>
+
+        <div class="rule-box">
+          <p>🟢 普通の豆　+1粒</p>
+          <p>🟡✨️ 金の豆　+10粒</p>
+        </div>
+
+        <button id="startBtn" class="main-btn">タップしてスタート</button>
+      </div>
+    </section>
+
+    <!-- ゲーム画面 -->
+    <section id="gameScreen" class="screen">
+      <button id="backTitleBtn" class="back-title-btn">タイトルへ</button>
+
+      <div class="game-hud">
+        <div class="hud-item">⏰ <span id="timeText">10</span></div>
+        <div class="hud-item">🫛 <span id="scoreText">0</span>粒</div>
+      </div>
+
+      <div id="messageText" class="message-text">とにかくタップせよ！</div>
+
+      <div id="playArea" class="play-area">
+        <img
+          src="edamame.png"
+          alt="えだまめ"
+          id="edamame"
+          class="edamame"
+        />
+        <div id="goldText" class="gold-text">GOLD! +10</div>
+      </div>
+    </section>
+
+    <!-- 結果画面 -->
+    <section id="resultScreen" class="screen">
+      <div class="result-wrap">
+        <img
+          src="result_low.png"
+          alt="結果画像"
+          id="resultImage"
+          class="result-img"
+        />
+
+        <div class="final-score">
+          <strong><span id="finalScore">0</span>粒</strong>
+        </div>
+
+        <div class="result-line"></div>
+
+        <div id="resultButtons" class="result-buttons hidden">
+          <button id="shareBtn" class="result-button">Xでシェア</button>
+          <button id="registerBtn" class="result-button">記録を登録</button>
+          <button id="retryBtn" class="result-button">もう1回遊ぶ</button>
+          <button id="homeBtn" class="result-button">カバゲーセンへ</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="game.js?v=20260627-1"></script>
+</body>
+</html>
